@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#2563eb">
+  <title>Floor Tile Calculator & Visualizer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>Floor Tile Calculator</h1>
+      <p class="subtitle">Visualizer &amp; Cost Estimator (LKR)</p>
+    </header>
+
+    <section class="card inputs-card">
+      <h2>Inputs</h2>
+
+      <div class="input-row">
+        <label class="field-label">Room Length</label>
+        <div class="input-with-unit">
+          <input type="number" id="room-length" value="12" step="0.1" min="0.01" placeholder="0">
+          <select id="room-unit">
+            <option value="feet" selected>Feet</option>
+            <option value="meters">Meters</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label class="field-label">Room Width</label>
+        <div class="input-with-unit">
+          <input type="number" id="room-width" value="10" step="0.1" min="0.01" placeholder="0">
+          <select id="room-width-unit">
+            <option value="feet" selected>Feet</option>
+            <option value="meters">Meters</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label class="field-label">Tile Length</label>
+        <div class="input-with-unit">
+          <input type="number" id="tile-length" value="24" step="0.1" min="0.01" placeholder="0">
+          <select id="tile-unit">
+            <option value="inches" selected>Inches</option>
+            <option value="feet">Feet</option>
+            <option value="mm">mm</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label class="field-label">Tile Width</label>
+        <div class="input-with-unit">
+          <input type="number" id="tile-width" value="24" step="0.1" min="0.01" placeholder="0">
+          <select id="tile-width-unit">
+            <option value="inches" selected>Inches</option>
+            <option value="feet">Feet</option>
+            <option value="mm">mm</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label class="field-label">Price per Tile (LKR)</label>
+        <div class="input-with-unit">
+          <input type="number" id="price" value="150" step="1" min="0" placeholder="0">
+          <span class="unit-suffix">LKR</span>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label class="field-label">Wastage %</label>
+        <div class="input-with-unit">
+          <input type="number" id="wastage" value="10" step="0.1" min="0" max="100" placeholder="10">
+          <span class="unit-suffix">%</span>
+        </div>
+      </div>
+
+      <button id="calc-btn" class="btn-primary">Calculate & Update Preview</button>
+    </section>
+
+    <section class="card results-card">
+      <h2>Results</h2>
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="result-label">Total Floor Area</span>
+          <span class="result-value" id="res-area">0 m²</span>
+          <span class="result-sub" id="res-area-ft">0 ft²</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Exact Tiles Needed</span>
+          <span class="result-value big" id="res-exact">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Extra Wastage Tiles</span>
+          <span class="result-value big" id="res-wastage">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Total Tiles to Buy</span>
+          <span class="result-value big highlight" id="res-total">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Total Estimated Cost</span>
+          <span class="result-value big highlight" id="res-cost">LKR 0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card visual-card">
+      <h2>Visual Preview</h2>
+      <div class="canvas-wrapper">
+        <canvas id="tileCanvas"></canvas>
+      </div>
+      <div class="canvas-controls">
+        <div class="control-group">
+          <label>Tile Color</label>
+          <input type="color" id="tile-color" value="#e2e8f0">
+        </div>
+        <div class="control-group">
+          <label>Tile Pattern</label>
+          <select id="tile-pattern">
+            <option value="solid">Solid</option>
+            <option value="stripes">Stripes</option>
+            <option value="dots">Dots</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Grout Color</label>
+          <input type="color" id="grout-color" value="#94a3b8">
+        </div>
+      </div>
+      <p class="canvas-hint"><strong>Red dashed border</strong> = cut tile at room edge</p>
+    </section>
+
+    <footer class="app-footer">
+      <p>Floor Tile Calculator & Visualizer &middot; PWA &middot; Works offline</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
